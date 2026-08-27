@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ClimateAura</title>
+
+  <!-- Leaflet -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>ClimateAura</h1>
+    <p>Real-time Weather &amp; Water Resource Intelligence</p>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: MAP -->
+    <section class="map-panel">
+      <h2>Global Climate Map</h2>
+      <p class="subtitle">Click anywhere on the map to view live conditions.</p>
+      <div id="map"></div>
+    </section>
+
+    <!-- RIGHT: DASHBOARD -->
+    <section class="info-panel">
+      <!-- Top summary cards -->
+      <div class="cards">
+        <div class="card">
+          <h3>Location</h3>
+          <div id="loc-name">–</div>
+          <div id="loc-country">–</div>
+        </div>
+
+        <div class="card">
+          <h3>Weather</h3>
+          <div>Temp: <span id="temp">–</span> °C</div>
+          <div>Humidity: <span id="humidity">–</span> %</div>
+          <div>Wind: <span id="wind">–</span> m/s</div>
+        </div>
+
+        <div class="card">
+          <h3>Air Quality</h3>
+          <div>AQI: <span id="aqi">–</span></div>
+          <div>Status: <span id="aqi-status">–</span></div>
+        </div>
+
+        <div class="card">
+          <h3>UV &amp; Rain (Next)</h3>
+          <div>
+            UV Index:
+            <span id="uv">–</span>
+            <span id="uv-status" class="uv-status">–</span>
+          </div>
+          <div title="Based on next forecast time-step from OpenWeather (live data).">
+            Next few hours rain: <span id="next-hour-rain">–</span> mm
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 1 charts -->
+      <div class="charts">
+        <div class="chart-container">
+          <h3>Next 24h Rainfall, Temperature &amp; Rain Probability</h3>
+          <p class="chart-subtitle">
+            Bars = rain (mm), solid line = temperature (°C), dashed line = estimated rain probability.
+          </p>
+          <canvas id="rainChart"></canvas>
+        </div>
+
+        <div class="chart-container">
+          <h3>Water Usage Sectors</h3>
+          <canvas id="waterChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Row 2 charts: AQ + Water Risk Summary / Forecast -->
+      <div class="charts">
+        <div class="chart-container">
+          <h3>24h Air Quality Forecast (AQI &amp; Pollutants)</h3>
+          <p class="chart-subtitle">
+            Bars = AQI (1–5), lines = PM2.5 &amp; PM10 (µg/m³).
+          </p>
+          <canvas id="aqChart"></canvas>
+        </div>
+
+        <div class="chart-container forecast-panel">
+          <div class="forecast-header">
+            <div class="risk-summary">
+              <h3>Water Risk Summary</h3>
+
+              <div class="risk-row">
+                <span class="risk-label">Status</span>
+                <span id="water-status-badge" class="badge">–</span>
+              </div>
+
+              <div class="risk-row">
+                <span class="risk-label">Risk</span>
+                <span id="water-risk">–</span>
+              </div>
+
+              <div class="risk-row small">
+                <span class="risk-label">Next 24h rain</span>
+                <span id="water-rain-24h">–</span><span class="unit"> mm</span>
+              </div>
+
+              <div class="risk-row small">
+                <span class="risk-label">Water quality</span>
+                <span id="water-quality">–</span>
+              </div>
+            </div>
+
+            <div class="forecast-tabs">
+              <button id="btn-hourly" class="tab active">Hourly</button>
+              <button id="btn-daily" class="tab">Daily</button>
+              <button id="btn-monthly" class="tab">Monthly</button>
+            </div>
+          </div>
+
+          <div id="forecast-list" class="forecast-list">
+            <p>Select a location on the map to load forecast.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Assistant -->
+      <div class="assistant">
+        <h3>AI Assistant</h3>
+        <div id="chat-window"></div>
+        <div class="chat-input-row">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Ask e.g. 'Will it rain in Mumbai tomorrow?'"
+          />
+          <button id="chat-send">Send</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
